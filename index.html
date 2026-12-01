@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日巡 · 薄明 · Hakumei — Zero-Snooze Sunrise Light Alarm</title>
+  <meta name="description" content="日巡（薄明 / Hakumei）— 100% 本機離線、零追蹤、買斷制瑞利散射晨光喚醒與早晨鍛鍊儀式。No Subscription, Ever." />
+  <style>
+    :root {
+      --bg: #0b0e17;
+      --card: rgba(255, 255, 255, 0.045);
+      --stroke: rgba(255, 255, 255, 0.12);
+      --text: #f5f2ec;
+      --muted: #b6bcc9;
+      --gold: #f5cf8f;
+      --amber: #e89652;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Mincho ProN", "Songti TC", "Noto Serif TC", Georgia, serif;
+      background: radial-gradient(circle at 80% 10%, rgba(232,150,82,0.16), transparent 46%),
+                  radial-gradient(circle at 20% 20%, rgba(44,72,132,0.22), transparent 50%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 36px 22px 84px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 44px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .emblem {
+      width: 44px; height: 44px; border-radius: 11px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+      background: linear-gradient(115deg, #070a12 0%, #0d1424 34%, #22386c 54%, #e28337 78%, #f8c471 100%);
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 22px; font-weight: 500; letter-spacing: 0.14em; }
+    .brand p { font-size: 12px; color: var(--gold); letter-spacing: 0.12em; font-family: -apple-system, sans-serif; }
+    .lang-bar { display: flex; gap: 6px; }
+    .lang-btn {
+      font-family: -apple-system, sans-serif; font-size: 12px;
+      padding: 6px 12px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--stroke); background: transparent; color: var(--muted);
+      transition: all 0.2s ease;
+    }
+    .lang-btn.active { background: var(--gold); color: #120e0a; border-color: var(--gold); font-weight: 600; }
+    .hero {
+      padding: 32px 28px; border-radius: 22px; background: var(--card);
+      border: 1px solid var(--stroke); margin-bottom: 28px;
+    }
+    .pill {
+      display: inline-block; font-family: -apple-system, sans-serif; font-size: 11px;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold);
+      border: 1px solid rgba(245,207,143,0.35); padding: 4px 12px; border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero h2 { font-size: 28px; font-weight: 400; margin-bottom: 12px; line-height: 1.38; }
+    .hero p { color: var(--muted); font-family: -apple-system, sans-serif; font-size: 15px; }
+    nav.anchors {
+      display: flex; gap: 16px; margin: 22px 0 30px; flex-wrap: wrap;
+      font-family: -apple-system, sans-serif; font-size: 13px;
+    }
+    nav.anchors a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(245,207,143,0.35); padding-bottom: 2px; }
+    section {
+      padding: 26px 26px; border-radius: 20px; background: var(--card);
+      border: 1px solid var(--stroke); margin-bottom: 20px;
+    }
+    section h3 { font-size: 19px; font-weight: 500; color: var(--gold); margin-bottom: 12px; letter-spacing: 0.06em; }
+    section p, section li { font-family: -apple-system, sans-serif; font-size: 14.5px; color: var(--muted); margin-bottom: 10px; }
+    section ul { padding-left: 20px; margin-bottom: 10px; }
+    a.inline { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(245,207,143,0.4); }
+    footer {
+      text-align: center; margin-top: 44px; font-family: -apple-system, sans-serif;
+      font-size: 12px; color: rgba(182,188,201,0.65);
+    }
+    .lang { display: none; }
+    .lang.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="emblem" aria-hidden="true"></div>
+        <div>
+          <h1>日巡 · 薄明 · Hakumei</h1>
+          <p>ZERO-SNOOZE RAYLEIGH SUNRISE ALARM</p>
+        </div>
+      </div>
+      <div class="lang-bar">
+        <button class="lang-btn active" onclick="setLang('zh')">繁體中文</button>
+        <button class="lang-btn" onclick="setLang('ja')">日本語</button>
+        <button class="lang-btn" onclick="setLang('en')">English</button>
+      </div>
+    </header>
+
+    <!-- ZH-HANT -->
+    <div id="lang-zh" class="lang show">
+      <div class="hero">
+        <span class="pill">No Subscription, Ever · 一次買斷・100% 離線</span>
+        <h2>在晨光與自律之間，只設一個絕不貪睡的鬧鐘。</h2>
+        <p>日巡結合即時 Metal 瑞利散射日出與暮巡日落、iOS 系統級 AlarmKit 鬧鐘、靜音伴侶觸覺喚醒、10 項京都和紙水彩早晨鍛鍊解鎖與 3+3 零素材溫潤聲景。無帳號、無雲端追蹤、一次買斷終身持有。</p>
+      </div>
+      <nav class="anchors">
+        <a href="#privacy-zh">隱私權政策</a>
+        <a href="#support-zh">技術支援與常見問題</a>
+        <a href="#terms-zh">買斷授權與條款</a>
+      </nav>
+      <section id="privacy-zh">
+        <h3>隱私權政策（零資料收集）</h3>
+        <p>日巡（Hakumei）秉持「100% 本機離線」原則設計，我們<strong>不會收集、傳輸、儲存或出售任何個人資料</strong>：</p>
+        <ul>
+          <li><strong>無帳號、無伺服器</strong>：所有鬧鐘時間、晨光約定（First Light Intention）、28 日金環紀錄與角色偏好皆僅存於您的 iPhone 本機空間（UserDefaults）。</li>
+          <li><strong>零追蹤與零廣告 SDK</strong>：本 App 不含任何第三方分析、廣告追蹤或行為監控套件。</li>
+          <li><strong>系統權限透明</strong>：僅在您同意時向 iOS 申請系統鬧鐘權限（AlarmKit）與本地通知，用於確保鬧鐘在靜音或專注模式下準時響起。本 App 不取用麥克風、相機、定位或相簿。</li>
+          <li><strong>App Store 購買</strong>：一次性終身買斷（com.hakumei.app.lifetime）由 Apple StoreKit 2 安全處理，開發者無法存取您的付款資訊。</li>
+        </ul>
+      </section>
+      <section id="support-zh">
+        <h3>技術支援與常見問題</h3>
+        <ul>
+          <li><strong>一定要進入床頭模式鬧鐘才會響嗎？</strong> 不需要。您調整好時間後，iOS 系統級 AlarmKit 已自動排程生效，即使鎖定螢幕也能穿透靜音與勿擾模式準時響起；床頭模式提供完整的暮巡日落、漸進日出模擬與靜音伴侶觸覺喚醒。</li>
+          <li><strong>如何恢復先前已購買的終身買斷？</strong> 請打開「日巡」→ 點擊右上角星光圖示 → 點選底部的「恢復先前購買（Restore Purchases）」，支援 Apple 家人共享。</li>
+          <li><strong>問題回報與聯繫</strong>：請透過 GitHub Issues 聯繫我們：<a class="inline" href="https://github.com/williams17-ai/hakumei-site/issues" target="_blank" rel="noopener">github.com/williams17-ai/hakumei-site</a></li>
+        </ul>
+      </section>
+      <section id="terms-zh">
+        <h3>買斷授權與使用條款</h3>
+        <p>日巡提供下載後 72 小時免彈窗完整體驗；體驗結束後永久保留完整的單一 AlarmKit 鬧鐘、京都曉色天幕、15 分鐘暮巡日落與 3 項晨間鍛鍊。一次性終身買斷（NT$330 / ¥1,500 / US$9.99，實際金額以 App Store 顯示為準）絕無自動續訂費用，並適用 Apple 標準授權合約（EULA）。</p>
+      </section>
+    </div>
+
+    <!-- JA -->
+    <div id="lang-ja" class="lang">
+      <div class="hero">
+        <span class="pill">No Subscription, Ever · 買い切り・完全オフライン</span>
+        <h2>スヌーズを手放し、朝陽とともに静かに目覚める。</h2>
+        <p>薄明（Hakumei）は、リアルタイム Metal レイリー散乱の日の出・黄昏シミュレーション、iOS AlarmKit による確実なアラーム、静音パートナー触覚喚醒、10種の京都和紙水彩「朝の鍛錬」、3+3 の穏やかな声景を備えた完全オフライン・買い切り型目覚ましアプリです。</p>
+      </div>
+      <nav class="anchors">
+        <a href="#privacy-ja">プライバシーポリシー</a>
+        <a href="#support-ja">サポート・よくある質問</a>
+        <a href="#terms-ja">利用規約・買い切りについて</a>
+      </nav>
+      <section id="privacy-ja">
+        <h3>プライバシーポリシー（データ収集なし）</h3>
+        <p>薄明（Hakumei）は完全ローカル動作を原則とし、<strong>個人情報を一切収集・送信・販売しません</strong>。</p>
+        <ul>
+          <li><strong>アカウント・サーバー不要</strong>：アラーム設定、朝の約束、28日間の光輪記録、キャラクター選択はすべて端末内にのみ保存されます。</li>
+          <li><strong>トラッキング・広告ゼロ</strong>：第三者の解析 SDK や広告トラッカーを一切組み込んでいません。</li>
+          <li><strong>権限について</strong>：消音・集中モード中でも確実に鳴らすため、iOS のアラーム権限（AlarmKit）とローカル通知のみを使用します。マイク・位置情報・写真へのアクセスは行いません。</li>
+        </ul>
+      </section>
+      <section id="support-ja">
+        <h3>サポート・よくある質問</h3>
+        <ul>
+          <li><strong>ベッドサイド画面を開いたままにしないと鳴りませんか？</strong> いいえ。時刻を設定した時点で iOS AlarmKit が自動登録されるため、画面をロックしても確実に鳴ります。ベッドサイドモードでは黄昏の沈静や段階的な日の出光、静音触覚喚醒を体験できます。</li>
+          <li><strong>購入の復元方法</strong>：アプリ内の買い切り画面から「購入を復元」をタップしてください。Apple ファミリー共有に対応しています。</li>
+          <li><strong>お問い合わせ</strong>：<a class="inline" href="https://github.com/williams17-ai/hakumei-site/issues" target="_blank" rel="noopener">github.com/williams17-ai/hakumei-site</a></li>
+        </ul>
+      </section>
+      <section id="terms-ja">
+        <h3>買い切りライセンス・利用規約</h3>
+        <p>初回インストールから 72 時間は全機能を無料で体験でき、その後も基本的な単一アラーム機能は永続的に無料でご利用いただけます。買い切り（¥1,500 相当・月額課金なし）は Apple StoreKit 2 により処理され、Apple 標準 EULA が適用されます。</p>
+      </section>
+    </div>
+
+    <!-- EN -->
+    <div id="lang-en" class="lang">
+      <div class="hero">
+        <span class="pill">No Subscription, Ever · Pay Once · 100% Offline</span>
+        <h2>One zero-snooze alarm, guided by physical sunrise light.</h2>
+        <p>Hakumei pairs real-time Metal Rayleigh sunrise and dusk simulations with iOS AlarmKit reliability, Silent Partner CoreHaptics wake, 10 illustrated Kyoto washi morning disciplines, and 3+3 zero-byte silk acoustic worlds. Zero accounts, zero tracking, pay once forever.</p>
+      </div>
+      <nav class="anchors">
+        <a href="#privacy-en">Privacy Policy</a>
+        <a href="#support-en">Support &amp; FAQ</a>
+        <a href="#terms-en">Terms &amp; One-Time License</a>
+      </nav>
+      <section id="privacy-en">
+        <h3>Privacy Policy (Data Not Collected)</h3>
+        <p>Hakumei is built strictly 100% local and offline. We <strong>do not collect, transmit, store, or sell any personal data</strong>:</p>
+        <ul>
+          <li><strong>No Accounts, No Servers</strong>: Alarm schedules, First Light Intentions, Solar Rings history, and preferences stay exclusively on your device.</li>
+          <li><strong>Zero Tracking &amp; Zero Ads</strong>: No third-party analytics, telemetry, or advertising SDKs are included.</li>
+          <li><strong>Minimal Permissions</strong>: Only iOS AlarmKit and local notifications are requested so your alarm reliably breaks through Silent Mode and Focus. Hakumei never accesses your microphone, camera, location, or photo library.</li>
+        </ul>
+      </section>
+      <section id="support-en">
+        <h3>Support &amp; FAQ</h3>
+        <ul>
+          <li><strong>Do I have to keep Bedside Mode open for the alarm to ring?</strong> No. Setting your time arms iOS AlarmKit automatically so your alarm breaks through Silent Mode and Focus even while locked. Bedside Mode adds Dusk Descent, progressive sunrise light, and foreground Silent Partner haptics.</li>
+          <li><strong>Restoring a Lifetime Purchase</strong>: Open the Unlock sheet inside Hakumei and tap <em>Restore Purchases</em>. Family Sharing is supported.</li>
+          <li><strong>Contact Support</strong>: <a class="inline" href="https://github.com/williams17-ai/hakumei-site/issues" target="_blank" rel="noopener">github.com/williams17-ai/hakumei-site</a></li>
+        </ul>
+      </section>
+      <section id="terms-en">
+        <h3>One-Time Lifetime License</h3>
+        <p>Hakumei includes a zero-friction 72-hour full preview with no payment prompt. After 72 hours, the core single AlarmKit alarm, Kyoto Twilight sky, 15-minute Dusk Descent, and 3 morning disciplines remain free forever. The optional Lifetime Unlock ($9.99 / NT$330 / ¥1,500, no subscription ever) is processed by Apple StoreKit 2 under Apple's Standard EULA.</p>
+      </section>
+    </div>
+
+    <footer>© 2026 ZI AN YANG · 日巡 · 薄明 · Hakumei · Sister App of 雲間 (Kumoma)</footer>
+  </div>
+
+  <script>
+    function setLang(code) {
+      document.querySelectorAll('.lang').forEach(el => el.classList.remove('show'));
+      document.getElementById('lang-' + code).classList.add('show');
+      document.querySelectorAll('.lang-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', ['zh','ja','en'][i] === code);
+      });
+      document.documentElement.lang = code === 'zh' ? 'zh-Hant' : code;
+    }
+    (function initLang() {
+      const l = (navigator.language || '').toLowerCase();
+      if (l.startsWith('ja')) setLang('ja');
+      else if (l.startsWith('en')) setLang('en');
+    })();
+  </script>
+</body>
+</html>
